@@ -1,0 +1,266 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< com.nta:jee-main >--------------------------
+[INFO] Building jee-main 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.2.0:run (default-cli) > test-compile @ jee-main >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ jee-main ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ jee-main ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ jee-main ---
+[INFO] skip non existing resourceDirectory C:\Users\b_sat\jee-spring\jee-main-db-system\backend\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ jee-main ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] <<< spring-boot:3.2.0:run (default-cli) < test-compile @ jee-main <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:3.2.0:run (default-cli) @ jee-main ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.0)
+
+2026-03-31T17:38:21.186+05:30  INFO 28164 --- [jee-main] [           main] com.nta.jeemain.JeeMainApplication       : Starting JeeMainApplication using Java 17.0.18 with PID 28164 (C:\Users\b_sat\jee-spring\jee-main-db-system\backend\target\classes started by b_sat in C:\Users\b_sat\jee-spring\jee-main-db-system\backend)
+2026-03-31T17:38:21.188+05:30 DEBUG 28164 --- [jee-main] [           main] com.nta.jeemain.JeeMainApplication       : Running with Spring Boot v3.2.0, Spring v6.1.1
+2026-03-31T17:38:21.190+05:30  INFO 28164 --- [jee-main] [           main] com.nta.jeemain.JeeMainApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-03-31T17:38:21.729+05:30  INFO 28164 --- [jee-main] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-03-31T17:38:21.730+05:30  INFO 28164 --- [jee-main] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-31T17:38:21.758+05:30  INFO 28164 --- [jee-main] [           main] .RepositoryConfigurationExtensionSupport : Spring Data JPA - Could not safely identify store assignment for repository candidate interface com.nta.jeemain.repository.mongo.CbtSessionRepository; If you want this repository to be a JPA repository, consider annotating your entities with one of these annotations: jakarta.persistence.Entity, jakarta.persistence.MappedSuperclass (preferred), or consider extending one of the following types with your repository: org.springframework.data.jpa.repository.JpaRepository
+2026-03-31T17:38:21.760+05:30  INFO 28164 --- [jee-main] [           main] .RepositoryConfigurationExtensionSupport : Spring Data JPA - Could not safely identify store assignment for repository candidate interface com.nta.jeemain.repository.mongo.ChallengeRepository; If you want this repository to be a JPA repository, consider annotating your entities with one of these annotations: jakarta.persistence.Entity, jakarta.persistence.MappedSuperclass (preferred), or consider extending one of the following types with your repository: org.springframework.data.jpa.repository.JpaRepository
+2026-03-31T17:38:21.762+05:30  INFO 28164 --- [jee-main] [           main] .RepositoryConfigurationExtensionSupport : Spring Data JPA - Could not safely identify store assignment for repository candidate interface com.nta.jeemain.repository.mongo.QuestionRepository; If you want this repository to be a JPA repository, consider annotating your entities with one of these annotations: jakarta.persistence.Entity, jakarta.persistence.MappedSuperclass (preferred), or consider extending one of the following types with your repository: org.springframework.data.jpa.repository.JpaRepository
+2026-03-31T17:38:21.764+05:30  INFO 28164 --- [jee-main] [           main] .RepositoryConfigurationExtensionSupport : Spring Data JPA - Could not safely identify store assignment for repository candidate interface com.nta.jeemain.repository.mongo.ShiftRepository; If you want this repository to be a JPA repository, consider annotating your entities with one of these annotations: jakarta.persistence.Entity, jakarta.persistence.MappedSuperclass (preferred), or consider extending one of the following types with your repository: org.springframework.data.jpa.repository.JpaRepository
+2026-03-31T17:38:21.795+05:30  INFO 28164 --- [jee-main] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 59 ms. Found 7 JPA repository interfaces.
+2026-03-31T17:38:21.826+05:30  INFO 28164 --- [jee-main] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-03-31T17:38:21.826+05:30  INFO 28164 --- [jee-main] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data MongoDB repositories in DEFAULT mode.
+2026-03-31T17:38:21.830+05:30  INFO 28164 --- [jee-main] [           main] .RepositoryConfigurationExtensionSupport : Spring Data MongoDB - Could not safely identify store assignment for repository candidate interface com.nta.jeemain.repository.oracle.AllocationRepository; If you want this repository to be a MongoDB repository, consider annotating your entities with one of these annotations: org.springframework.data.mongodb.core.mapping.Document (preferred), or consider extending one of the following types with your repository: org.springframework.data.mongodb.repository.MongoRepository
+2026-03-31T17:38:21.830+05:30  INFO 28164 --- [jee-main] [           main] .RepositoryConfigurationExtensionSupport : Spring Data MongoDB - Could not safely identify store assignment for repository candidate interface com.nta.jeemain.repository.oracle.ExamCenterRepository; If you want this repository to be a MongoDB repository, consider annotating your entities with one of these annotations: org.springframework.data.mongodb.core.mapping.Document (preferred), or consider extending one of the following types with your repository: org.springframework.data.mongodb.repository.MongoRepository
+2026-03-31T17:38:21.830+05:30  INFO 28164 --- [jee-main] [           main] .RepositoryConfigurationExtensionSupport : Spring Data MongoDB - Could not safely identify store assignment for repository candidate interface com.nta.jeemain.repository.oracle.ExamShiftRepository; If you want this repository to be a MongoDB repository, consider annotating your entities with one of these annotations: org.springframework.data.mongodb.core.mapping.Document (preferred), or consider extending one of the following types with your repository: org.springframework.data.mongodb.repository.MongoRepository
+2026-03-31T17:38:21.830+05:30  INFO 28164 --- [jee-main] [           main] .RepositoryConfigurationExtensionSupport : Spring Data MongoDB - Could not safely identify store assignment for repository candidate interface com.nta.jeemain.repository.oracle.MeritListRepository; If you want this repository to be a MongoDB repository, consider annotating your entities with one of these annotations: org.springframework.data.mongodb.core.mapping.Document (preferred), or consider extending one of the following types with your repository: org.springframework.data.mongodb.repository.MongoRepository
+2026-03-31T17:38:21.830+05:30  INFO 28164 --- [jee-main] [           main] .RepositoryConfigurationExtensionSupport : Spring Data MongoDB - Could not safely identify store assignment for repository candidate interface com.nta.jeemain.repository.oracle.RegistrationRepository; If you want this repository to be a MongoDB repository, consider annotating your entities with one of these annotations: org.springframework.data.mongodb.core.mapping.Document (preferred), or consider extending one of the following types with your repository: org.springframework.data.mongodb.repository.MongoRepository
+2026-03-31T17:38:21.830+05:30  INFO 28164 --- [jee-main] [           main] .RepositoryConfigurationExtensionSupport : Spring Data MongoDB - Could not safely identify store assignment for repository candidate interface com.nta.jeemain.repository.oracle.ResultRepository; If you want this repository to be a MongoDB repository, consider annotating your entities with one of these annotations: org.springframework.data.mongodb.core.mapping.Document (preferred), or consider extending one of the following types with your repository: org.springframework.data.mongodb.repository.MongoRepository
+2026-03-31T17:38:21.831+05:30  INFO 28164 --- [jee-main] [           main] .RepositoryConfigurationExtensionSupport : Spring Data MongoDB - Could not safely identify store assignment for repository candidate interface com.nta.jeemain.repository.oracle.StudentRepository; If you want this repository to be a MongoDB repository, consider annotating your entities with one of these annotations: org.springframework.data.mongodb.core.mapping.Document (preferred), or consider extending one of the following types with your repository: org.springframework.data.mongodb.repository.MongoRepository
+2026-03-31T17:38:21.837+05:30  INFO 28164 --- [jee-main] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 10 ms. Found 4 MongoDB repository interfaces.
+2026-03-31T17:38:22.250+05:30  INFO 28164 --- [jee-main] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-03-31T17:38:22.259+05:30  INFO 28164 --- [jee-main] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-31T17:38:22.259+05:30  INFO 28164 --- [jee-main] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-03-31T17:38:22.302+05:30  INFO 28164 --- [jee-main] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-03-31T17:38:22.304+05:30  INFO 28164 --- [jee-main] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1070 ms
+2026-03-31T17:38:22.455+05:30  INFO 28164 --- [jee-main] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-03-31T17:38:22.492+05:30  INFO 28164 --- [jee-main] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.3.1.Final
+2026-03-31T17:38:22.512+05:30  INFO 28164 --- [jee-main] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-03-31T17:38:22.657+05:30  INFO 28164 --- [jee-main] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-31T17:38:22.671+05:30  INFO 28164 --- [jee-main] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-03-31T17:38:22.944+05:30  INFO 28164 --- [jee-main] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection oracle.jdbc.driver.T4CConnection@2b458cd6
+2026-03-31T17:38:22.946+05:30  INFO 28164 --- [jee-main] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-03-31T17:38:23.069+05:30  WARN 28164 --- [jee-main] [           main] org.hibernate.orm.deprecation            : HHH90000025: OracleDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-03-31T17:38:23.899+05:30  INFO 28164 --- [jee-main] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: 
+    create table allocation (
+        allocation_id varchar2(255 char) not null,
+        allocated_at timestamp(6),
+        center_id varchar2(255 char),
+        is_confirmed number(10,0),
+        reg_id varchar2(255 char),
+        room_number varchar2(255 char),
+        seat_number varchar2(255 char),
+        shift_id varchar2(255 char),
+        primary key (allocation_id)
+    )
+Hibernate: 
+    create table city_preference (
+        preference_id number(19,0) generated as identity,
+        city_name varchar2(255 char),
+        preference_no number(10,0),
+        reg_id varchar2(255 char),
+        primary key (preference_id)
+    )
+Hibernate: 
+    create table exam (
+        exam_id varchar2(255 char) not null,
+        academic_year number(10,0),
+        conducting_body varchar2(255 char),
+        exam_name varchar2(255 char),
+        exam_type varchar2(255 char),
+        official_url varchar2(255 char),
+        paper_type varchar2(255 char),
+        total_marks number(10,0),
+        primary key (exam_id)
+    )
+Hibernate: 
+    create table exam_center (
+        center_id varchar2(255 char) not null,
+        address varchar2(255 char),
+        capacity number(10,0),
+        center_name varchar2(255 char),
+        center_type varchar2(255 char),
+        city varchar2(255 char),
+        is_active number(10,0),
+        pincode varchar2(255 char),
+        state varchar2(255 char),
+        primary key (center_id)
+    )
+Hibernate: 
+    create table exam_session (
+        session_id varchar2(255 char) not null,
+        admit_card_date date,
+        exam_end_date date,
+        exam_id varchar2(255 char),
+        exam_start_date date,
+        reg_end_date date,
+        reg_start_date date,
+        result_date date,
+        session_name varchar2(255 char),
+        status varchar2(255 char),
+        primary key (session_id)
+    )
+Hibernate: 
+    create table exam_shift (
+        shift_id varchar2(255 char) not null,
+        duration_mins number(10,0),
+        end_time varchar2(255 char),
+        session_id varchar2(255 char),
+        shift_date date,
+        shift_type varchar2(255 char),
+        start_time varchar2(255 char),
+        total_marks number(10,0),
+        total_questions number(10,0),
+        primary key (shift_id)
+    )
+Hibernate: 
+    create table grievance (
+        grievance_id varchar2(255 char) not null,
+        category varchar2(255 char),
+        description clob,
+        reg_id varchar2(255 char),
+        resolution clob,
+        resolved_at timestamp(6),
+        resolved_by varchar2(255 char),
+        status varchar2(255 char),
+        student_id varchar2(255 char),
+        submitted_at timestamp(6),
+        primary key (grievance_id)
+    )
+Hibernate: 
+    create table jee_advanced_application (
+        adv_app_id varchar2(255 char) not null,
+        applied_at timestamp(6),
+        attempt_number number(10,0),
+        exam_id varchar2(255 char),
+        merit_id varchar2(255 char),
+        status varchar2(255 char),
+        student_id varchar2(255 char),
+        primary key (adv_app_id)
+    )
+Hibernate: 
+    create table merit_list (
+        merit_id varchar2(255 char) not null,
+        best_reg_id varchar2(255 char),
+        best_session_id varchar2(255 char),
+        category_rank number(10,0),
+        exam_id varchar2(255 char),
+        final_nta_score float(53),
+        final_rank number(10,0),
+        generated_at timestamp(6),
+        jee_advanced_eligible number(10,0),
+        session1_nta_score float(53),
+        session2_nta_score float(53),
+        student_id varchar2(255 char),
+        primary key (merit_id)
+    )
+Hibernate: 
+    create table registration (
+        reg_id varchar2(255 char) not null,
+        fee_amount float(53),
+        payment_date timestamp(6),
+        payment_status varchar2(255 char),
+        payment_txn_id varchar2(255 char),
+        reg_date date,
+        reg_status varchar2(255 char),
+        session_id varchar2(255 char),
+        student_id varchar2(255 char),
+        primary key (reg_id)
+    )
+Hibernate: 
+    create table registration_paper (
+        paper_id number(19,0) generated as identity,
+        paper_type varchar2(255 char),
+        reg_id varchar2(255 char),
+        primary key (paper_id)
+    )
+Hibernate: 
+    create table result (
+        result_id varchar2(255 char) not null,
+        category_rank number(10,0),
+        chemistry_marks float(53),
+        crl_rank number(10,0),
+        declared_at timestamp(6),
+        maths_marks float(53),
+        overall_nta_score float(53),
+        physics_marks float(53),
+        pwd_rank number(10,0),
+        reg_id varchar2(255 char),
+        result_status varchar2(255 char),
+        total_marks float(53),
+        primary key (result_id)
+    )
+Hibernate: 
+    create table student (
+        student_id varchar2(255 char) not null,
+        aadhar_number varchar2(255 char),
+        board_name varchar2(255 char),
+        category varchar2(255 char),
+        city varchar2(255 char),
+        class12_rollno varchar2(255 char),
+        created_at timestamp(6),
+        dob date,
+        email varchar2(255 char),
+        full_name varchar2(255 char),
+        gender varchar2(255 char),
+        is_pwd number(10,0),
+        nationality varchar2(255 char),
+        passing_year number(10,0),
+        password_hash varchar2(255 char),
+        pcm_percentage float(53),
+        phone varchar2(255 char),
+        state_of_domicile varchar2(255 char),
+        total_marks_12 float(53),
+        primary key (student_id)
+    )
+Hibernate: 
+    create table student_subject_marks (
+        marks_id number(19,0) generated as identity,
+        grade varchar2(255 char),
+        marks float(53),
+        student_id varchar2(255 char),
+        subject varchar2(255 char),
+        total_marks float(53),
+        primary key (marks_id)
+    )
+2026-03-31T17:38:25.174+05:30  INFO 28164 --- [jee-main] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-31T17:38:25.208+05:30  WARN 28164 --- [jee-main] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-31T17:38:25.686+05:30  INFO 28164 --- [jee-main] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-31T17:38:26.138+05:30  INFO 28164 --- [jee-main] [           main] org.mongodb.driver.client                : MongoClient with metadata {"driver": {"name": "mongo-java-driver|sync|spring-boot", "version": "4.11.1"}, "os": {"type": "Windows", "name": "Windows 11", "architecture": "amd64", "version": "10.0"}, "platform": "Java/Eclipse Adoptium/17.0.18+8"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=null, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, readConcern=ReadConcern{level=null}, credential=null, transportSettings=null, streamFactoryFactory=null, commandListeners=[], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, EnumCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@502326b3, com.mongodb.Jep395RecordCodecProvider@5f51f320, com.mongodb.KotlinCodecProvider@14f1db20]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[localhost:27017], srvServiceName=mongodb, mode=SINGLE, requiredClusterType=UNKNOWN, requiredReplicaSetName='null', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=0, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=100, minSize=0, maxWaitTimeMS=120000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=0, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=JAVA_LEGACY, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null}
+2026-03-31T17:38:26.161+05:30  INFO 28164 --- [jee-main] [localhost:27017] org.mongodb.driver.cluster               : Monitor thread successfully connected to server with description ServerDescription{address=localhost:27017, type=STANDALONE, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=27, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=26241700}
+2026-03-31T17:38:26.418+05:30  WARN 28164 --- [jee-main] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 7f5265fa-5f06-4384-bca2-b844f58a192e
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-03-31T17:38:26.504+05:30  INFO 28164 --- [jee-main] [           main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@5816fd13, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@1fe275d8, org.springframework.security.web.context.SecurityContextHolderFilter@5078c8f6, org.springframework.security.web.header.HeaderWriterFilter@74d242b5, org.springframework.web.filter.CorsFilter@52c0c594, org.springframework.security.web.csrf.CsrfFilter@61f26cba, org.springframework.security.web.authentication.logout.LogoutFilter@141962b8, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@53a52b3f, org.springframework.security.web.authentication.ui.DefaultLoginPageGeneratingFilter@5d18255a, org.springframework.security.web.authentication.ui.DefaultLogoutPageGeneratingFilter@370d49d1, org.springframework.security.web.authentication.www.BasicAuthenticationFilter@6074f8f9, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@68812b74, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@f11fad9, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@581cd446, org.springframework.security.web.access.ExceptionTranslationFilter@70921720, org.springframework.security.web.access.intercept.AuthorizationFilter@787073b3]
+2026-03-31T17:38:26.542+05:30  INFO 28164 --- [jee-main] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
+2026-03-31T17:38:26.547+05:30  INFO 28164 --- [jee-main] [           main] com.nta.jeemain.JeeMainApplication       : Started JeeMainApplication in 5.693 seconds (process running for 5.988)

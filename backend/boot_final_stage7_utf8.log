@@ -1,0 +1,101 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< com.nta:jee-main >--------------------------
+[INFO] Building jee-main 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.2.0:run (default-cli) > test-compile @ jee-main >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ jee-main ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ jee-main ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 43 source files with javac [debug release 17] to target\classes
+[INFO] -------------------------------------------------------------
+[WARNING] COMPILATION WARNING : 
+[INFO] -------------------------------------------------------------
+[WARNING] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/dto/response/AuthResponse.java:[14,20] @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+[INFO] 1 warning
+[INFO] -------------------------------------------------------------
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/service/RegistrationService.java:[7,41] cannot find symbol
+  symbol:   class ExamSessionRepository
+  location: package com.nta.jeemain.repository.oracle
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/service/RegistrationService.java:[8,41] cannot find symbol
+  symbol:   class RegistrationPaperRepository
+  location: package com.nta.jeemain.repository.oracle
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/service/RegistrationService.java:[24,19] cannot find symbol
+  symbol:   class RegistrationPaperRepository
+  location: class com.nta.jeemain.service.RegistrationService
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/service/RegistrationService.java:[25,19] cannot find symbol
+  symbol:   class ExamSessionRepository
+  location: class com.nta.jeemain.service.RegistrationService
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/service/RegistrationService.java:[20,1] cannot find symbol
+  symbol:   class RegistrationPaperRepository
+  location: class com.nta.jeemain.service.RegistrationService
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/controller/ExamController.java:[5,41] cannot find symbol
+  symbol:   class ExamRepository
+  location: package com.nta.jeemain.repository.oracle
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/controller/ExamController.java:[6,41] cannot find symbol
+  symbol:   class ExamSessionRepository
+  location: package com.nta.jeemain.repository.oracle
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/controller/ExamController.java:[21,19] cannot find symbol
+  symbol:   class ExamRepository
+  location: class com.nta.jeemain.controller.ExamController
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/controller/ExamController.java:[22,19] cannot find symbol
+  symbol:   class ExamSessionRepository
+  location: class com.nta.jeemain.controller.ExamController
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/controller/ExamController.java:[18,1] cannot find symbol
+  symbol:   class ExamRepository
+  location: class com.nta.jeemain.controller.ExamController
+[INFO] 10 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.340 s
+[INFO] Finished at: 2026-03-31T17:52:16+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project jee-main: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/service/RegistrationService.java:[7,41] cannot find symbol
+[ERROR]   symbol:   class ExamSessionRepository
+[ERROR]   location: package com.nta.jeemain.repository.oracle
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/service/RegistrationService.java:[8,41] cannot find symbol
+[ERROR]   symbol:   class RegistrationPaperRepository
+[ERROR]   location: package com.nta.jeemain.repository.oracle
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/service/RegistrationService.java:[24,19] cannot find symbol
+[ERROR]   symbol:   class RegistrationPaperRepository
+[ERROR]   location: class com.nta.jeemain.service.RegistrationService
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/service/RegistrationService.java:[25,19] cannot find symbol
+[ERROR]   symbol:   class ExamSessionRepository
+[ERROR]   location: class com.nta.jeemain.service.RegistrationService
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/service/RegistrationService.java:[20,1] cannot find symbol
+[ERROR]   symbol:   class RegistrationPaperRepository
+[ERROR]   location: class com.nta.jeemain.service.RegistrationService
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/controller/ExamController.java:[5,41] cannot find symbol
+[ERROR]   symbol:   class ExamRepository
+[ERROR]   location: package com.nta.jeemain.repository.oracle
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/controller/ExamController.java:[6,41] cannot find symbol
+[ERROR]   symbol:   class ExamSessionRepository
+[ERROR]   location: package com.nta.jeemain.repository.oracle
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/controller/ExamController.java:[21,19] cannot find symbol
+[ERROR]   symbol:   class ExamRepository
+[ERROR]   location: class com.nta.jeemain.controller.ExamController
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/controller/ExamController.java:[22,19] cannot find symbol
+[ERROR]   symbol:   class ExamSessionRepository
+[ERROR]   location: class com.nta.jeemain.controller.ExamController
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/controller/ExamController.java:[18,1] cannot find symbol
+[ERROR]   symbol:   class ExamRepository
+[ERROR]   location: class com.nta.jeemain.controller.ExamController
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
