@@ -19,7 +19,6 @@ import java.util.List;
 import java.util.UUID;
 
 @Service
-@RequiredArgsConstructor
 @Slf4j
 public class MeritService {
 
@@ -27,6 +26,13 @@ public class MeritService {
     private final MeritListRepository meritListRepository;
     private final ExamRepository examRepository;
     private final ExamSessionRepository examSessionRepository;
+
+    public MeritService(ResultRepository resultRepository, MeritListRepository meritListRepository, ExamRepository examRepository, ExamSessionRepository examSessionRepository) {
+        this.resultRepository = resultRepository;
+        this.meritListRepository = meritListRepository;
+        this.examRepository = examRepository;
+        this.examSessionRepository = examSessionRepository;
+    }
 
     @Transactional
     public void generateSessionPercentiles(String sessionId) {

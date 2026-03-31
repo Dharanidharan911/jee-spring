@@ -22,7 +22,6 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/auth")
-@RequiredArgsConstructor
 @CrossOrigin(origins = "*", maxAge = 3600)
 public class AuthController {
 
@@ -30,6 +29,13 @@ public class AuthController {
     private final StudentRepository studentRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtUtils jwtUtils;
+
+    public AuthController(AuthenticationManager authenticationManager, StudentRepository studentRepository, PasswordEncoder passwordEncoder, JwtUtils jwtUtils) {
+        this.authenticationManager = authenticationManager;
+        this.studentRepository = studentRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.jwtUtils = jwtUtils;
+    }
 
     @PostMapping("/login")
     public ResponseEntity<?> authenticateUser(@Valid @RequestBody LoginRequest loginRequest) {
@@ -42,13 +48,7 @@ public class AuthController {
         UserDetails userDetails = (UserDetails) authentication.getPrincipal();
         Student student = studentRepository.findByEmail(userDetails.getUsername()).orElseThrow();
 
-        return ResponseEntity.ok(AuthResponse.builder()
-                .token(jwt)
-                .studentId(student.getStudentId())
-                .email(student.getEmail())
-                .fullName(student.getFullName())
-                .type("Bearer")
-                .build());
+        return ResponseEntity.ok(new AuthResponse(jwt, student.getStudentId(), student.getEmail(), student.getFullName()));
     }
 
     @PostMapping("/register")

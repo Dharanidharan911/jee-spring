@@ -15,11 +15,15 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/exams")
-@RequiredArgsConstructor
 public class ExamController {
 
     private final ExamRepository examRepository;
     private final ExamSessionRepository examSessionRepository;
+
+    public ExamController(ExamRepository examRepository, ExamSessionRepository examSessionRepository) {
+        this.examRepository = examRepository;
+        this.examSessionRepository = examSessionRepository;
+    }
 
     @GetMapping
     public ResponseEntity<List<Exam>> getAllExams() {
