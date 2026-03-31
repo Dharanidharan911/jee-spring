@@ -102,22 +102,21 @@ export function AuthProvider({ children }) {
   // ── 4. Login — calls POST /api/auth/login ────────────────────────────────
   /**
    * Authenticates the user against the Spring backend.
-   * @param {string} regId
+   * @param {string} email    - student's email (what LoginRequest expects)
    * @param {string} password
-   * @returns {Promise<void>}
-   * @throws {Error} with a user-friendly message on failure
    */
-  const login = useCallback(async (regId, password) => {
-    // api.js will automatically attach the token on subsequent calls;
-    // this request itself doesn't need it.
-    const { data } = await api.post('/auth/login', { regId, password });
+  const login = useCallback(async (email, password) => {
+    // Backend LoginRequest: { email, password }
+    const { data } = await api.post('/auth/login', { email, password });
 
-    /**
-     * Expected backend shape (AuthResponse.java):
-     * { token, name, regId, role }
-     */
-    const { token, name, role } = data;
-    const user = { name, regId: data.regId ?? regId, role };
+    // Backend AuthResponse: { token, type, studentId, email, fullName }
+    const { token, studentId, fullName } = data;
+    const user = {
+      name:  fullName,
+      regId: studentId,
+      email: data.email,
+      role:  'CANDIDATE',  // backend doesn't return role yet; safe default
+    };
 
     dispatch({ type: AUTH.LOGIN, payload: { token, user } });
   }, []);
