@@ -1,8 +1,9 @@
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
-import LandingPage    from './pages/LandingPage';
-import StudentLogin   from './pages/StudentLogin';
-import DashboardPage  from './pages/DashboardPage';
+import LandingPage      from './pages/LandingPage';
+import StudentLogin     from './pages/StudentLogin';
+import StudentRegister  from './pages/StudentRegister';
+import DashboardPage    from './pages/DashboardPage';
 
 // ── ProtectedRoute ─────────────────────────────────────────────────────────
 // Shows a spinner while the auth state is hydrating from localStorage,
@@ -60,6 +61,15 @@ function AppRoutes() {
         element={
           <PublicOnlyRoute>
             <StudentLogin />
+          </PublicOnlyRoute>
+        }
+      />
+
+      <Route
+        path="/register"
+        element={
+          <PublicOnlyRoute>
+            <StudentRegister />
           </PublicOnlyRoute>
         }
       />

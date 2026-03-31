@@ -42,7 +42,10 @@ export default function StudentLogin() {
   // Where to send the user after login (supports redirect-on-401 pattern)
   const from = location.state?.from?.pathname ?? '/dashboard';
 
-  const [form, setForm] = useState({ regId: '', password: '' });
+  // True when arriving from a successful /register submission
+  const justRegistered = location.state?.registered === true;
+
+  const [form, setForm] = useState({ email: '', password: '' });
   const [showPwd, setShowPwd]  = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -54,15 +57,15 @@ export default function StudentLogin() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const { regId, password } = form;
-    if (!regId.trim() || !password) {
-      setError('Registration ID and password are required.');
+    const { email, password } = form;
+    if (!email.trim() || !password) {
+      setError('Email and password are required.');
       return;
     }
     setSubmitting(true);
     setError('');
     try {
-      await login(regId.trim(), password);
+      await login(email.trim().toLowerCase(), password);
       navigate(from, { replace: true });
     } catch (err) {
       setError(err.message || 'Invalid credentials. Please try again.');
@@ -147,6 +150,20 @@ export default function StudentLogin() {
             Sign in with your Registration ID and password.
           </p>
 
+          {/* Registration success banner */}
+          {justRegistered && (
+            <div
+              id="registration-success-banner"
+              role="status"
+              className="mb-6 flex items-start gap-3 bg-success/10 border border-success/30 text-success rounded-xl px-4 py-3 text-sm"
+            >
+              <svg className="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <p>Account created successfully! Sign in with your Registration ID and password.</p>
+            </div>
+          )}
+
           {/* Error banner */}
           {error && (
             <div
@@ -166,20 +183,20 @@ export default function StudentLogin() {
 
             {/* Registration ID */}
             <div>
-              <label htmlFor="regId" className="block text-sm font-medium text-gray-700 mb-1.5">
-                Registration ID
+              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1.5">
+                Email Address
               </label>
               <div className="relative">
                 <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
                   <IdCardIcon />
                 </span>
                 <input
-                  id="regId"
-                  name="regId"
-                  type="text"
-                  autoComplete="username"
-                  placeholder="e.g. 240110001"
-                  value={form.regId}
+                  id="email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  value={form.email}
                   onChange={handleChange}
                   disabled={isLoading}
                   className="w-full pl-11 pr-4 py-3 border border-gray-200 rounded-xl text-sm text-gray-800 placeholder-gray-400 bg-white focus:outline-none focus:ring-2 focus:ring-navy/40 focus:border-navy transition-all duration-150 disabled:bg-gray-50 disabled:cursor-not-allowed"
@@ -247,8 +264,22 @@ export default function StudentLogin() {
             </button>
           </form>
 
+          {/* Register CTA */}
+          <div className="mt-8 text-center">
+            <p className="text-sm text-gray-500">
+              New User?{' '}
+              <Link
+                id="create-account-link"
+                to="/register"
+                className="text-saffron hover:text-orange-600 font-semibold transition-colors"
+              >
+                Create an Account →
+              </Link>
+            </p>
+          </div>
+
           {/* Back to home */}
-          <p className="text-center text-sm text-gray-400 mt-8">
+          <p className="text-center text-sm text-gray-400 mt-3">
             <Link id="back-to-home-link" to="/" className="text-navy hover:text-saffron font-medium transition-colors">
               ← Back to Home
             </Link>
