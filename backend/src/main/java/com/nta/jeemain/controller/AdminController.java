@@ -9,11 +9,15 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/admin")
-@RequiredArgsConstructor
 public class AdminController {
 
     private final EvaluationService evaluationService;
     private final MeritService meritService;
+
+    public AdminController(EvaluationService evaluationService, MeritService meritService) {
+        this.evaluationService = evaluationService;
+        this.meritService = meritService;
+    }
 
     @PostMapping("/evaluate/{regId}")
     @PreAuthorize("hasRole('ADMIN')")

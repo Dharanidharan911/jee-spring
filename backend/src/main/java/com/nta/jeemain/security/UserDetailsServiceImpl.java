@@ -15,13 +15,21 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class UserDetailsServiceImpl implements UserDetailsService {
 
     private final StudentRepository studentRepository;
 
+    public UserDetailsServiceImpl(StudentRepository studentRepository) {
+        this.studentRepository = studentRepository;
+    }
+
     @Value("${app.admin.email}")
     private String adminEmail;
+
+    @jakarta.annotation.PostConstruct
+    public void init() {
+        System.out.println("DEBUG: UserDetailsServiceImpl initialized. Admin Email: [" + adminEmail + "]");
+    }
 
     @Override
     @Transactional(readOnly = true)

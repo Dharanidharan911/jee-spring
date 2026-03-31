@@ -6,7 +6,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
-@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 public class AuthResponse {
@@ -15,4 +14,11 @@ public class AuthResponse {
     private String studentId;
     private String email;
     private String fullName;
+
+    public AuthResponse(String token, String studentId, String email, String fullName) {
+        this.token = token;
+        this.studentId = studentId;
+        this.email = email;
+        this.fullName = fullName;
+    }
 }

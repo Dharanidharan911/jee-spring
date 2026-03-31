@@ -19,7 +19,6 @@ import java.util.Map;
 import java.util.UUID;
 
 @Service
-@RequiredArgsConstructor
 @Slf4j
 public class EvaluationService {
 
@@ -27,6 +26,13 @@ public class EvaluationService {
     private final QuestionRepository questionRepository;
     private final ResultRepository resultRepository;
     private final RegistrationRepository registrationRepository;
+
+    public EvaluationService(CbtSessionRepository cbtSessionRepository, QuestionRepository questionRepository, ResultRepository resultRepository, RegistrationRepository registrationRepository) {
+        this.cbtSessionRepository = cbtSessionRepository;
+        this.questionRepository = questionRepository;
+        this.resultRepository = resultRepository;
+        this.registrationRepository = registrationRepository;
+    }
 
     @Transactional
     public Result evaluateSubmission(String regId) {
