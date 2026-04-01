@@ -35,8 +35,7 @@ public class RegistrationController {
 
         Registration registration = registrationService.registerForSession(
                 student.getStudentId(),
-                request.getSessionId(),
-                request.getPaperTypes());
+                request);
 
         return ResponseEntity.ok(registration);
     }

@@ -109,13 +109,13 @@ export function AuthProvider({ children }) {
     // Backend LoginRequest: { email, password }
     const { data } = await api.post('/auth/login', { email, password });
 
-    // Backend AuthResponse: { token, type, studentId, email, fullName }
-    const { token, studentId, fullName } = data;
+    // Backend AuthResponse: { token, type, role, studentId, email, fullName }
+    const { token, role, studentId, fullName } = data;
     const user = {
       name:  fullName,
       regId: studentId,
       email: data.email,
-      role:  'STUDENT',  // Align with backend ROLE_STUDENT
+      role:  role || 'STUDENT',
     };
 
     dispatch({ type: AUTH.LOGIN, payload: { token, user } });

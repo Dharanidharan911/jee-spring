@@ -34,4 +34,9 @@ public class ExamController {
     public ResponseEntity<List<ExamSession>> getSessionsByExam(@PathVariable String examId) {
         return ResponseEntity.ok(examSessionRepository.findByExam_ExamId(examId));
     }
+
+    @GetMapping("/sessions")
+    public ResponseEntity<List<ExamSession>> getAllSessions() {
+        return ResponseEntity.ok(examSessionRepository.findAll());
+    }
 }

@@ -47,8 +47,13 @@ public class AuthController {
 
         UserDetails userDetails = (UserDetails) authentication.getPrincipal();
         Student student = studentRepository.findByEmail(userDetails.getUsername()).orElseThrow();
+        
+        String role = userDetails.getAuthorities().stream()
+                .findFirst()
+                .map(a -> a.getAuthority().replace("ROLE_", ""))
+                .orElse("STUDENT");
 
-        return ResponseEntity.ok(new AuthResponse(jwt, student.getStudentId(), student.getEmail(), student.getFullName()));
+        return ResponseEntity.ok(new AuthResponse(jwt, role, student.getStudentId(), student.getEmail(), student.getFullName()));
     }
 
     @PostMapping("/register")
