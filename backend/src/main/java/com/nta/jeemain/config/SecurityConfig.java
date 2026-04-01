@@ -67,9 +67,12 @@ public class SecurityConfig {
                         .authenticationEntryPoint(unauthorizedHandler())
                 )
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**").permitAll() // Whitelist ALL auth endpoints
+                        .requestMatchers("/api/auth/**").permitAll() 
                         .requestMatchers("/api/test/**").permitAll()
                         .requestMatchers("/api/exams/**").hasAnyRole("STUDENT", "ADMIN")
+                        .requestMatchers("/api/cbt/**").hasRole("STUDENT")
+                        .requestMatchers("/api/results/**").hasRole("STUDENT")
+                        .requestMatchers("/api/registrations/**").hasRole("STUDENT")
                         .requestMatchers("/api/students/**").hasRole("STUDENT")
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
@@ -92,7 +95,7 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(List.of("http://localhost:5173", "http://localhost:3000"));
+        configuration.setAllowedOrigins(List.of("http://localhost:5173", "http://localhost:5174", "http://localhost:3000"));
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
         configuration.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type", "Accept", "X-Requested-With"));
         configuration.setAllowCredentials(true);

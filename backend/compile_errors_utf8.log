@@ -1,0 +1,45 @@
+﻿[ERROR] COMPILATION ERROR : 
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/controller/ResultController.java:[3,27] cannot find symbol
+  symbol:   class ApiResponse
+  location: package com.nta.jeemain.dto
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/controller/ResultController.java:[36,27] cannot find symbol
+  symbol:   class ApiResponse
+  location: class com.nta.jeemain.controller.ResultController
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/controller/CbtController.java:[5,27] cannot find symbol
+  symbol:   class ApiResponse
+  location: package com.nta.jeemain.dto
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/controller/CbtController.java:[41,27] cannot find symbol
+  symbol:   class ApiResponse
+  location: class com.nta.jeemain.controller.CbtController
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/controller/CbtController.java:[59,27] cannot find symbol
+  symbol:   class ApiResponse
+  location: class com.nta.jeemain.controller.CbtController
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/controller/CbtController.java:[72,27] cannot find symbol
+  symbol:   class ApiResponse
+  location: class com.nta.jeemain.controller.CbtController
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project jee-main: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/controller/ResultController.java:[3,27] cannot find symbol
+[ERROR]   symbol:   class ApiResponse
+[ERROR]   location: package com.nta.jeemain.dto
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/controller/ResultController.java:[36,27] cannot find symbol
+[ERROR]   symbol:   class ApiResponse
+[ERROR]   location: class com.nta.jeemain.controller.ResultController
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/controller/CbtController.java:[5,27] cannot find symbol
+[ERROR]   symbol:   class ApiResponse
+[ERROR]   location: package com.nta.jeemain.dto
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/controller/CbtController.java:[41,27] cannot find symbol
+[ERROR]   symbol:   class ApiResponse
+[ERROR]   location: class com.nta.jeemain.controller.CbtController
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/controller/CbtController.java:[59,27] cannot find symbol
+[ERROR]   symbol:   class ApiResponse
+[ERROR]   location: class com.nta.jeemain.controller.CbtController
+[ERROR] /C:/Users/b_sat/jee-spring/jee-main-db-system/backend/src/main/java/com/nta/jeemain/controller/CbtController.java:[72,27] cannot find symbol
+[ERROR]   symbol:   class ApiResponse
+[ERROR]   location: class com.nta.jeemain.controller.CbtController
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
