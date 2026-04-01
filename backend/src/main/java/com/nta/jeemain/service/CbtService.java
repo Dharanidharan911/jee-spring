@@ -9,7 +9,6 @@ import com.nta.jeemain.repository.oracle.RegistrationRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -17,7 +16,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-@Service
+// @Service — disabled until Oracle is available
 @RequiredArgsConstructor
 @Slf4j
 public class CbtService {
@@ -90,7 +89,6 @@ public class CbtService {
     /**
      * Finalizes the exam and triggers evaluation.
      */
-    @Transactional
     public void submitExam(String regId) {
         CbtSession session = cbtSessionRepository.findByRegId(regId)
                 .orElseThrow(() -> new RuntimeException("Session not found"));

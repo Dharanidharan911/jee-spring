@@ -11,14 +11,13 @@ import com.nta.jeemain.repository.oracle.ResultRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
+import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-@Service
+// @Service — disabled until Oracle is available
 @Slf4j
 public class EvaluationService {
 
@@ -34,7 +33,6 @@ public class EvaluationService {
         this.registrationRepository = registrationRepository;
     }
 
-    @Transactional
     public Result evaluateSubmission(String regId) {
         log.info("Starting evaluation for registration ID: {}", regId);
         

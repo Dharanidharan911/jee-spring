@@ -33,9 +33,11 @@ api.interceptors.response.use(
   (error) => {
     const status = error.response?.status;
 
-    if (status === 401 || status === 403) {
+    // Only treat 401 Unauthorized as a forced-logout trigger.
+    // 403 Forbidden means the user is authenticated but lacks permission — we
+    // do NOT clear the session for that (e.g., admin hitting a student-only route).
+    if (status === 401) {
       localStorage.removeItem(TOKEN_KEY);
-      // Let AuthContext (and any listener) react to the forced logout
       window.dispatchEvent(new CustomEvent('jee:unauthorized'));
     }
 

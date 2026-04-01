@@ -18,7 +18,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
-@Service
+// @Service — disabled until Oracle is available
 @Slf4j
 public class MeritService {
 

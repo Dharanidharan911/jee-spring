@@ -1,25 +1,17 @@
 package com.nta.jeemain.service;
 
 import com.nta.jeemain.dto.request.RegistrationRequest;
-import com.nta.jeemain.entity.oracle.CityPreference;
-import com.nta.jeemain.entity.oracle.ExamSession;
-import com.nta.jeemain.entity.oracle.Registration;
-import com.nta.jeemain.entity.oracle.RegistrationPaper;
-import com.nta.jeemain.entity.oracle.Student;
-import com.nta.jeemain.repository.oracle.CityPreferenceRepository;
-import com.nta.jeemain.repository.oracle.ExamSessionRepository;
-import com.nta.jeemain.repository.oracle.RegistrationPaperRepository;
-import com.nta.jeemain.repository.oracle.RegistrationRepository;
-import com.nta.jeemain.repository.oracle.StudentRepository;
+import com.nta.jeemain.entity.oracle.*;
+import com.nta.jeemain.repository.oracle.*;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.annotation.Transactional; // ✅ ADD THIS
 
 import java.time.LocalDate;
-import java.util.List;
 import java.util.UUID;
 
-@Service
+@Service // ✅ ENABLE THIS (VERY IMPORTANT)
 @RequiredArgsConstructor
 public class RegistrationService {
 
@@ -31,13 +23,14 @@ public class RegistrationService {
 
     @Transactional
     public Registration registerForSession(String studentId, RegistrationRequest request) {
+
         Student student = studentRepository.findById(studentId)
                 .orElseThrow(() -> new RuntimeException("Student not found"));
 
         ExamSession session = examSessionRepository.findById(request.getSessionId())
                 .orElseThrow(() -> new RuntimeException("Session not found"));
 
-        // Update Student's Academic Profile
+        // Update Student
         student.setBoardName(request.getBoardName());
         student.setPassingYear(request.getPassingYear());
         student.setClass12Rollno(request.getClass12Rollno());
@@ -47,12 +40,12 @@ public class RegistrationService {
 
         // Validate deadline
         if (LocalDate.now().isAfter(session.getRegEndDate())) {
-            throw new RuntimeException("Registration deadline has passed for this session");
+            throw new RuntimeException("Registration deadline passed");
         }
 
-        // Prevent duplicate registration
+        // Prevent duplicate
         if (registrationRepository.existsByStudent_StudentIdAndSession_SessionId(studentId, request.getSessionId())) {
-            throw new RuntimeException("Student is already registered for this session");
+            throw new RuntimeException("Already registered");
         }
 
         // Create registration
@@ -61,16 +54,15 @@ public class RegistrationService {
         registration.setStudent(student);
         registration.setSession(session);
         registration.setRegDate(LocalDate.now());
-        registration.setRegStatus("Confirmed"); // Bypassed for Prototype
-        registration.setPaymentStatus("Paid");  // Bypassed for Prototype
-        
-        // Basic fee calculation logic
+        registration.setRegStatus("Confirmed");
+        registration.setPaymentStatus("Paid");
+
         double fee = request.getPaperTypes().size() * 500.0;
         registration.setFeeAmount(fee);
 
         Registration savedReg = registrationRepository.save(registration);
 
-        // Save papers
+        // Papers
         for (String type : request.getPaperTypes()) {
             RegistrationPaper paper = new RegistrationPaper();
             paper.setRegistration(savedReg);
@@ -78,7 +70,7 @@ public class RegistrationService {
             registrationPaperRepository.save(paper);
         }
 
-        // Save City Preferences
+        // City Preferences
         if (request.getCityPreferences() != null) {
             for (int i = 0; i < request.getCityPreferences().size(); i++) {
                 CityPreference pref = new CityPreference();
