@@ -11,6 +11,8 @@ public class Result {
     @Id
     private String resultId;
     private Registration registration;
+    private String sessionId;       // for session-based querying
+    private String sessionName;     // denormalized for display
     private Double physicsMarks;
     private Double chemistryMarks;
     private Double mathsMarks;

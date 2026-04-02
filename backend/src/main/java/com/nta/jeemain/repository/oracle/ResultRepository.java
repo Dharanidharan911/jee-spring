@@ -10,7 +10,10 @@ public interface ResultRepository extends MongoRepository<Result, String> {
 
     Optional<Result> findByRegistration_RegId(String regId);
 
-    // All results for a session ordered by totalMarks DESC
+    // Direct sessionId field lookup (top-level field, fast)
+    List<Result> findBySessionId(String sessionId);
+
+    // Ranked by marks for a session (used by MeritService)
     @Query(value = "{'registration.session.sessionId': ?0}", sort = "{'totalMarks': -1}")
     List<Result> findBySessionIdOrderedByMarks(String sessionId);
 
@@ -18,7 +21,7 @@ public interface ResultRepository extends MongoRepository<Result, String> {
     @Query("{'registration.student.studentId': ?0, 'registration.session.exam.examId': ?1}")
     List<Result> findByStudentIdAndExamId(String studentId, String examId);
 
-    // All results for an exam across all sessions ordered by marks DESC
+    // All results for an exam across all sessions ordered by marks DESC (used by MeritService)
     @Query(value = "{'registration.session.exam.examId': ?0}", sort = "{'totalMarks': -1}")
     List<Result> findByExamIdOrderedByMarks(String examId);
 }

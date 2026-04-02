@@ -7,16 +7,19 @@ export default function Results() {
   const navigate = useNavigate();
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
     api.get(`/results/${regId}`)
       .then(res => {
-        setResult(res.data.data);
+        // API returns ApiResponse wrapper: { success, data, message }
+        const payload = res.data.data ?? res.data;
+        setResult(payload);
         setLoading(false);
       })
       .catch(err => {
-        setError(err.message || 'Result not yet declared');
+        const msg = err.response?.data?.message || err.message || 'Result not yet declared';
+        setErrorMsg(msg);
         setLoading(false);
       });
   }, [regId]);
@@ -27,14 +30,19 @@ export default function Results() {
     </div>
   );
 
-  if (error) return (
+  if (errorMsg || !result) return (
     <div className="min-h-screen flex items-center justify-center bg-bgBase p-12">
       <div className="bg-white p-12 rounded-3xl shadow-xl text-center max-w-lg w-full flex flex-col items-center">
         <div className="w-20 h-20 bg-saffron/10 rounded-full flex items-center justify-center mb-6">
            <span className="text-3xl text-saffron">⏳</span>
         </div>
-        <h2 className="text-navy font-heading text-3xl font-black mb-3 lowercase tracking-tighter">Evaluation in Progress</h2>
-        <p className="text-gray-500 mb-10 font-medium leading-relaxed underline underline-offset-4 decoration-dashed decoration-saffron/30">Your response has been recorded. NTA is currently processing the results for this session.</p>
+        <h2 className="text-navy font-heading text-3xl font-black mb-3 lowercase tracking-tighter">Result Not Available</h2>
+        <p className="text-gray-500 mb-4 font-medium leading-relaxed">
+          {errorMsg || 'Your result has not been declared yet.'}
+        </p>
+        <p className="text-gray-400 text-sm mb-10 italic underline underline-offset-4 decoration-dashed decoration-saffron/30">
+          Please submit your exam first, then check back here.
+        </p>
         <button onClick={() => navigate('/dashboard')} className="w-full bg-navy text-white px-8 py-4 rounded-2xl font-bold font-heading text-sm shadow-xl hover:opacity-90 transition">Back to Dashboard</button>
       </div>
     </div>
@@ -50,9 +58,14 @@ export default function Results() {
            </div>
 
            <h1 className="font-heading text-4xl font-black mb-1 uppercase tracking-tighter">Combined Scorecard</h1>
-           <p className="text-blue-200 font-bold text-sm tracking-widest uppercase mb-10">Joint Entrance Examination (JEE Main) 2025</p>
+           <p className="text-blue-200 font-bold text-sm tracking-widest uppercase mb-2">Joint Entrance Examination (JEE Main) 2025</p>
+           {result.sessionName && (
+             <p className="text-saffron font-black text-xs tracking-widest uppercase mb-8 bg-white/10 inline-block px-4 py-1 rounded-full">
+               📅 {result.sessionName}
+             </p>
+           )}
 
-           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mt-4">
               <div>
                  <p className="text-[10px] text-blue-300 font-black uppercase tracking-widest mb-1">Candidate ID</p>
                  <p className="font-bold text-2xl tracking-tighter text-blue-50 font-mono underline underline-offset-8 decoration-saffron/50">{result.registration.regId}</p>

@@ -2,21 +2,22 @@ package com.nta.jeemain.service;
 
 import com.nta.jeemain.document.CbtSession;
 import com.nta.jeemain.document.Question;
+import com.nta.jeemain.entity.oracle.ExamSession;
 import com.nta.jeemain.entity.oracle.Registration;
 import com.nta.jeemain.entity.oracle.Result;
 import com.nta.jeemain.repository.mongo.CbtSessionRepository;
 import com.nta.jeemain.repository.mongo.QuestionRepository;
+import com.nta.jeemain.repository.oracle.ExamSessionRepository;
 import com.nta.jeemain.repository.oracle.RegistrationRepository;
 import com.nta.jeemain.repository.oracle.ResultRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.UUID;
 
 @Service
+@RequiredArgsConstructor
 @Slf4j
 public class EvaluationService {
 
@@ -24,13 +25,7 @@ public class EvaluationService {
     private final QuestionRepository questionRepository;
     private final ResultRepository resultRepository;
     private final RegistrationRepository registrationRepository;
-
-    public EvaluationService(CbtSessionRepository cbtSessionRepository, QuestionRepository questionRepository, ResultRepository resultRepository, RegistrationRepository registrationRepository) {
-        this.cbtSessionRepository = cbtSessionRepository;
-        this.questionRepository = questionRepository;
-        this.resultRepository = resultRepository;
-        this.registrationRepository = registrationRepository;
-    }
+    private final ExamSessionRepository examSessionRepository;
 
     public Result evaluateSubmission(String regId) {
         log.info("Starting evaluation for registration ID: {}", regId);
@@ -80,6 +75,15 @@ public class EvaluationService {
 
         double totalMarks = physicsMarks + chemistryMarks + mathsMarks;
 
+        // Resolve session info for display
+        String sessionId = null;
+        String sessionName = null;
+        if (registration.getSession() != null && registration.getSession().getSessionId() != null) {
+            sessionId = registration.getSession().getSessionId();
+            ExamSession fullSession = examSessionRepository.findById(sessionId).orElse(null);
+            if (fullSession != null) sessionName = fullSession.getSessionName();
+        }
+
         Result result = resultRepository.findByRegistration_RegId(regId)
                 .orElse(new Result());
         
@@ -88,6 +92,8 @@ public class EvaluationService {
             result.setRegistration(registration);
         }
 
+        result.setSessionId(sessionId);
+        result.setSessionName(sessionName);
         result.setPhysicsMarks(physicsMarks);
         result.setChemistryMarks(chemistryMarks);
         result.setMathsMarks(mathsMarks);

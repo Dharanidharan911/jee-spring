@@ -13,6 +13,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
 // @RestController — disabled until Oracle is available
+@RestController
 @RequestMapping("/api/results")
 @RequiredArgsConstructor
 public class ResultController {
@@ -36,13 +37,24 @@ public class ResultController {
     public ResponseEntity<ApiResponse<Result>> getResult(
             @PathVariable String regId,
             @AuthenticationPrincipal UserDetails userDetails) {
-        
-        Student student = getAuthenticatedStudent(userDetails);
-        verifyOwnership(regId, student);
+        try {
+            Student student = getAuthenticatedStudent(userDetails);
+            verifyOwnership(regId, student);
 
-        Result result = resultRepository.findByRegistration_RegId(regId)
-                .orElseThrow(() -> new RuntimeException("Result not found or not yet declared"));
+            Result result = resultRepository.findByRegistration_RegId(regId)
+                    .orElseThrow(() -> new RuntimeException("Result not yet declared"));
 
-        return ResponseEntity.ok(ApiResponse.ok(result));
+            return ResponseEntity.ok(ApiResponse.ok(result));
+        } catch (RuntimeException e) {
+            return ResponseEntity.status(404).body(ApiResponse.error(e.getMessage()));
+        }
+    }
+
+    // Admin: get all results for a session
+    @GetMapping("/session/{sessionId}")
+    public ResponseEntity<ApiResponse<java.util.List<Result>>> getResultsBySession(
+            @PathVariable String sessionId) {
+        java.util.List<Result> results = resultRepository.findBySessionId(sessionId);
+        return ResponseEntity.ok(ApiResponse.ok(results));
     }
 }

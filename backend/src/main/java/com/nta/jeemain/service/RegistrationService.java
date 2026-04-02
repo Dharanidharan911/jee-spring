@@ -38,8 +38,8 @@ public class RegistrationService {
         student.setPcmPercentage(request.getPcmPercentage());
         studentRepository.save(student);
 
-        // Validate deadline
-        if (LocalDate.now().isAfter(session.getRegEndDate())) {
+        // Validate deadline — only check if regEndDate is set
+        if (session.getRegEndDate() != null && LocalDate.now().isAfter(session.getRegEndDate())) {
             throw new RuntimeException("Registration deadline passed");
         }
 

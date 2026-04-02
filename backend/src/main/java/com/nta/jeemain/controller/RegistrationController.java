@@ -38,15 +38,18 @@ public class RegistrationController {
     public ResponseEntity<?> applyForExam(
             @Valid @RequestBody RegistrationRequest request,
             @AuthenticationPrincipal UserDetails userDetails) {
-        
-        Student student = studentRepository.findByEmail(userDetails.getUsername())
-                .orElseThrow(() -> new RuntimeException("Student not found"));
+        try {
+            Student student = studentRepository.findByEmail(userDetails.getUsername())
+                    .orElseThrow(() -> new RuntimeException("Student not found"));
 
-        Registration registration = registrationService.registerForSession(
-                student.getStudentId(),
-                request);
+            Registration registration = registrationService.registerForSession(
+                    student.getStudentId(),
+                    request);
 
-        return ResponseEntity.ok(registration);
+            return ResponseEntity.ok(registration);
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(java.util.Map.of("message", e.getMessage()));
+        }
     }
 
     @GetMapping("/my")
