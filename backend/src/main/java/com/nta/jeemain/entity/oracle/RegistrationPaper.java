@@ -1,19 +1,14 @@
 package com.nta.jeemain.entity.oracle;
 
-import jakarta.persistence.*;
 import lombok.Data;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
 
-@Data @Entity @Table(name = "REGISTRATION_PAPER")
+@Data
+@Document(collection = "registration_papers")
 public class RegistrationPaper {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "PAPER_ID")
-    private Long paperId;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "REG_ID")
+    private String paperId;
     private Registration registration;
-
-    @Column(name = "PAPER_TYPE")
     private String paperType;
 }

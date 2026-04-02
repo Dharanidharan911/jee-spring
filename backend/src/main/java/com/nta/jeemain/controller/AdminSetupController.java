@@ -8,6 +8,7 @@ import com.nta.jeemain.repository.oracle.ExamCenterRepository;
 import com.nta.jeemain.repository.oracle.ExamRepository;
 import com.nta.jeemain.repository.oracle.ExamSessionRepository;
 import com.nta.jeemain.repository.oracle.ExamShiftRepository;
+import com.nta.jeemain.repository.oracle.AllocationRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -25,6 +26,7 @@ public class AdminSetupController {
     private final ExamSessionRepository examSessionRepository;
     private final ExamShiftRepository examShiftRepository;
     private final ExamCenterRepository examCenterRepository;
+    private final AllocationRepository allocationRepository;
 
     // --- Exam CRUD ---
     @GetMapping("/exams")
@@ -89,4 +91,17 @@ public class AdminSetupController {
     public void deleteCenter(@PathVariable String id) {
         examCenterRepository.deleteById(id);
     }
+
+    // --- Allocation (Seat Assignment for Admit Card) ---
+    @GetMapping("/allocations")
+    public List<com.nta.jeemain.entity.oracle.Allocation> getAllAllocations() {
+        return allocationRepository.findAll();
+    }
+
+    @PostMapping("/allocations")
+    public com.nta.jeemain.entity.oracle.Allocation createAllocation(
+            @RequestBody com.nta.jeemain.entity.oracle.Allocation allocation) {
+        return allocationRepository.save(allocation);
+    }
 }
+

@@ -3,6 +3,11 @@ package com.nta.jeemain.controller;
 import com.nta.jeemain.dto.request.RegistrationRequest;
 import com.nta.jeemain.entity.oracle.Registration;
 import com.nta.jeemain.entity.oracle.Student;
+import com.nta.jeemain.repository.oracle.AllocationRepository;
+import com.nta.jeemain.repository.oracle.ExamCenterRepository;
+import com.nta.jeemain.repository.oracle.ExamRepository;
+import com.nta.jeemain.repository.oracle.ExamSessionRepository;
+import com.nta.jeemain.repository.oracle.ExamShiftRepository;
 import com.nta.jeemain.repository.oracle.RegistrationRepository;
 import com.nta.jeemain.repository.oracle.StudentRepository;
 import com.nta.jeemain.service.RegistrationService;
@@ -15,7 +20,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-// @RestController — disabled until Oracle is available
+@RestController
 @RequestMapping("/api/registrations")
 @RequiredArgsConstructor
 public class RegistrationController {
@@ -23,7 +28,11 @@ public class RegistrationController {
     private final RegistrationService registrationService;
     private final RegistrationRepository registrationRepository;
     private final StudentRepository studentRepository;
-    private final com.nta.jeemain.repository.oracle.AllocationRepository allocationRepository;
+    private final AllocationRepository allocationRepository;
+    private final ExamShiftRepository shiftRepository;
+    private final ExamCenterRepository centerRepository;
+    private final ExamSessionRepository sessionRepository;
+    private final ExamRepository examRepository;
 
     @PostMapping("/apply")
     public ResponseEntity<?> applyForExam(
@@ -61,7 +70,26 @@ public class RegistrationController {
         }
 
         com.nta.jeemain.entity.oracle.Allocation allocation = allocationRepository.findByRegistration_RegId(regId)
-                .orElseThrow(() -> new RuntimeException("Admit card not generated yet (Allocation pending)"));
+                .orElseThrow(() -> new RuntimeException("Admit card not generated yet. Allocation is pending."));
+
+        // Look up full objects for complete data
+        com.nta.jeemain.entity.oracle.ExamShift shift = allocation.getShift().getShiftId() != null
+                ? shiftRepository.findById(allocation.getShift().getShiftId()).orElse(allocation.getShift())
+                : allocation.getShift();
+
+        com.nta.jeemain.entity.oracle.ExamCenter center = allocation.getCenter().getCenterId() != null
+                ? centerRepository.findById(allocation.getCenter().getCenterId()).orElse(allocation.getCenter())
+                : allocation.getCenter();
+
+        com.nta.jeemain.entity.oracle.ExamSession session = reg.getSession().getSessionId() != null
+                ? sessionRepository.findById(reg.getSession().getSessionId()).orElse(reg.getSession())
+                : reg.getSession();
+
+        String examName = null;
+        if (session != null && session.getExam() != null && session.getExam().getExamId() != null) {
+            examName = examRepository.findById(session.getExam().getExamId())
+                    .map(e -> e.getExamName()).orElse(session.getExam().getExamName());
+        }
 
         com.nta.jeemain.dto.response.AdmitCardDto dto = com.nta.jeemain.dto.response.AdmitCardDto.builder()
                 .regId(reg.getRegId())
@@ -72,15 +100,15 @@ public class RegistrationController {
                 .category(student.getCategory())
                 .phone(student.getPhone())
                 .email(student.getEmail())
-                .examName(reg.getSession().getExam().getExamName())
-                .sessionName(reg.getSession().getSessionName())
-                .shiftDate(allocation.getShift().getShiftDate())
-                .shiftType(allocation.getShift().getShiftType())
-                .startTime(allocation.getShift().getStartTime())
-                .endTime(allocation.getShift().getEndTime())
-                .centerName(allocation.getCenter().getCenterName())
-                .centerAddress(allocation.getCenter().getAddress())
-                .centerCity(allocation.getCenter().getCity())
+                .examName(examName)
+                .sessionName(session != null ? session.getSessionName() : null)
+                .shiftDate(shift != null ? shift.getShiftDate() : null)
+                .shiftType(shift != null ? shift.getShiftType() : null)
+                .startTime(shift != null ? shift.getStartTime() : null)
+                .endTime(shift != null ? shift.getEndTime() : null)
+                .centerName(center != null ? center.getCenterName() : null)
+                .centerAddress(center != null ? center.getAddress() : null)
+                .centerCity(center != null ? center.getCity() : null)
                 .seatNumber(allocation.getSeatNumber())
                 .build();
 

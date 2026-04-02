@@ -1,16 +1,19 @@
 package com.nta.jeemain.entity.oracle;
 
-import jakarta.persistence.*;
 import lombok.Data;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
 
-@Data @Entity @Table(name = "EXAM")
+@Data
+@Document(collection = "exams")
 public class Exam {
-    @Id @Column(name = "EXAM_ID")            private String examId;
-    @Column(name = "EXAM_NAME")              private String examName;
-    @Column(name = "CONDUCTING_BODY")        private String conductingBody;
-    @Column(name = "EXAM_TYPE")              private String examType;
-    @Column(name = "PAPER_TYPE")             private String paperType;
-    @Column(name = "TOTAL_MARKS")            private Integer totalMarks;
-    @Column(name = "ACADEMIC_YEAR")          private Integer academicYear;
-    @Column(name = "OFFICIAL_URL")           private String officialUrl;
+    @Id
+    private String examId;
+    private String examName;
+    private String conductingBody;
+    private String examType;
+    private String paperType;
+    private Integer totalMarks;
+    private Integer academicYear;
+    private String officialUrl;
 }

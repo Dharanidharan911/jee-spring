@@ -5,6 +5,7 @@ import com.nta.jeemain.document.Question;
 import com.nta.jeemain.entity.oracle.Registration;
 import com.nta.jeemain.repository.mongo.CbtSessionRepository;
 import com.nta.jeemain.repository.mongo.QuestionRepository;
+import com.nta.jeemain.repository.oracle.ExamSessionRepository;
 import com.nta.jeemain.repository.oracle.RegistrationRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -16,7 +17,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-// @Service — disabled until Oracle is available
+@Service
 @RequiredArgsConstructor
 @Slf4j
 public class CbtService {
@@ -24,6 +25,7 @@ public class CbtService {
     private final CbtSessionRepository cbtSessionRepository;
     private final QuestionRepository questionRepository;
     private final RegistrationRepository registrationRepository;
+    private final ExamSessionRepository sessionRepository;
     private final EvaluationService evaluationService;
 
     /**
@@ -51,10 +53,20 @@ public class CbtService {
     public List<Question> getQuestionsForRegistration(String regId) {
         Registration reg = registrationRepository.findById(regId)
                 .orElseThrow(() -> new RuntimeException("Registration not found: " + regId));
-        
-        // In a real system, we'd filter by PaperType and Session. 
-        // For simplicity, we fetch all active questions for the exam.
-        return questionRepository.findByExamIdAndIsActiveTrue(reg.getSession().getExam().getExamId());
+
+        // The embedded session in Registration may only have sessionId set.
+        // Look up the full session to get the exam reference.
+        String sessionId = reg.getSession() != null ? reg.getSession().getSessionId() : null;
+        if (sessionId == null) throw new RuntimeException("No session linked to registration: " + regId);
+
+        com.nta.jeemain.entity.oracle.ExamSession fullSession = sessionRepository.findById(sessionId)
+                .orElseThrow(() -> new RuntimeException("Session not found: " + sessionId));
+
+        // Get examId from the full session
+        String examId = fullSession.getExam() != null ? fullSession.getExam().getExamId() : null;
+        if (examId == null) throw new RuntimeException("No exam linked to session: " + sessionId);
+
+        return questionRepository.findByExamIdAndIsActiveTrue(examId);
     }
 
     /**

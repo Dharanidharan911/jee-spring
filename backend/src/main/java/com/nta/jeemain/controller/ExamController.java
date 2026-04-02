@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-// @RestController — disabled until Oracle is available
+@RestController
 @RequestMapping("/api/exams")
 public class ExamController {
 

@@ -17,7 +17,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-// @RestController — disabled until Oracle is available
+@RestController
 @RequestMapping("/api/cbt")
 @RequiredArgsConstructor
 public class CbtController {

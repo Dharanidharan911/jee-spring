@@ -11,13 +11,12 @@ import com.nta.jeemain.repository.oracle.ResultRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-// @Service — disabled until Oracle is available
+@Service
 @Slf4j
 public class EvaluationService {
 

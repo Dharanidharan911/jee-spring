@@ -1,27 +1,24 @@
 package com.nta.jeemain.entity.oracle;
 
-import jakarta.persistence.*;
 import lombok.Data;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
 import java.time.LocalDateTime;
 
-@Data @Entity @Table(name = "MERIT_LIST")
+@Data
+@Document(collection = "merit_list")
 public class MeritList {
-    @Id @Column(name = "MERIT_ID")               private String meritId;
-
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "STUDENT_ID")             private Student student;
-
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "EXAM_ID")                private Exam exam;
-
-    @Column(name = "BEST_SESSION_ID")            private String bestSessionId; // Reference to one of the two sessions
-    @Column(name = "BEST_REG_ID")                private String bestRegId;
-    
-    @Column(name = "SESSION1_NTA_SCORE")         private Double session1NtaScore;
-    @Column(name = "SESSION2_NTA_SCORE")         private Double session2NtaScore;
-    @Column(name = "FINAL_NTA_SCORE")            private Double finalNtaScore;
-    @Column(name = "FINAL_RANK")                 private Integer finalRank;
-    @Column(name = "CATEGORY_RANK")              private Integer categoryRank;
-    @Column(name = "JEE_ADVANCED_ELIGIBLE")      private int jeeAdvancedEligible;
-    @Column(name = "GENERATED_AT")               private LocalDateTime generatedAt;
+    @Id
+    private String meritId;
+    private Student student;
+    private Exam exam;
+    private String bestSessionId;
+    private String bestRegId;
+    private Double session1NtaScore;
+    private Double session2NtaScore;
+    private Double finalNtaScore;
+    private Integer finalRank;
+    private Integer categoryRank;
+    private int jeeAdvancedEligible;
+    private LocalDateTime generatedAt;
 }
